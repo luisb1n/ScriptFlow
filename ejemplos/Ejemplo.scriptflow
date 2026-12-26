@@ -1,0 +1,126 @@
+{
+  "id": "22f0c29c-ce90-400b-afcd-35a012d9e084",
+  "name": "7 días sin redes sociales",
+  "nodes": [
+    {
+      "id": "0693be67-436a-4798-a021-510b469ec0db",
+      "title": "¿Cuánto aguantas?",
+      "kind": "Gancho",
+      "color": "#b49aff",
+      "x": 0,
+      "y": 0,
+      "html": "<p><mark data-story=\"88777360-8d9c-4dc0-89be-8061bbe97e50\" data-role=\"setup\">¿Qué haría con las manos si dejara el teléfono en casa?</mark></p>",
+      "status": "Confirmado",
+      "group": "01 · La pregunta",
+      "variant": "Pregunta directa",
+      "alts": [
+        {
+          "name": "Escena en la fila",
+          "title": "Una mano vacía",
+          "html": "<p>Estoy en la fila del supermercado. <mark data-story=\"88777360-8d9c-4dc0-89be-8061bbe97e50\" data-role=\"setup\">¿Y ahora qué hago con las manos si he dejado el teléfono en casa?</mark></p>"
+        }
+      ]
+    },
+    {
+      "id": "44c0a9ba-22e3-4613-b2ca-490aba3c1964",
+      "title": "El hábito invisible",
+      "kind": "Contexto",
+      "color": "#65b6ff",
+      "x": 370,
+      "y": 0,
+      "html": "<p>Abrí los ajustes de mi móvil. <mark data-story=\"8eeb28d2-db53-483c-b956-0873df03a9bb\" data-role=\"setup\">Al final te contaré cuántas horas recuperé en una semana.</mark></p>",
+      "status": "Borrador",
+      "group": "01 · La pregunta"
+    },
+    {
+      "id": "57d30b5d-cbf4-45c2-97c6-80ec96c6a906",
+      "title": "Las reglas del reto",
+      "kind": "Desarrollo",
+      "color": "#52d5bb",
+      "x": 370,
+      "y": 315,
+      "html": "<p>Siete días sin redes. Solo puedo usar el teléfono para llamadas y mapas.</p>",
+      "status": "Borrador",
+      "group": "02 · El experimento"
+    },
+    {
+      "id": "172a13cd-1e12-48af-aa0f-092d69cf336b",
+      "title": "El tercer día",
+      "kind": "Giro",
+      "color": "#ffba69",
+      "x": 0,
+      "y": 315,
+      "html": "<p>En la fila del supermercado, mi mano buscó el teléfono por sí sola.</p>",
+      "status": "Borrador",
+      "group": "02 · El experimento"
+    },
+    {
+      "id": "2c8eeb72-b646-4023-898c-1e0645e4e967",
+      "title": "Volver a mirar",
+      "kind": "Cierre",
+      "color": "#fc839f",
+      "x": 0,
+      "y": 630,
+      "html": "<p>¿Recuerdas mi primera pregunta? <mark data-story=\"88777360-8d9c-4dc0-89be-8061bbe97e50\" data-role=\"payoff\">Esta vez saqué una libreta y dibujé a la gente de la fila.</mark></p>",
+      "status": "Borrador",
+      "group": "03 · El resultado"
+    }
+  ],
+  "links": [
+    {
+      "source": "0693be67-436a-4798-a021-510b469ec0db",
+      "target": "44c0a9ba-22e3-4613-b2ca-490aba3c1964",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "id": "b97976bf-9b61-4f05-8949-9967312fde38",
+      "ref": false
+    },
+    {
+      "source": "44c0a9ba-22e3-4613-b2ca-490aba3c1964",
+      "target": "57d30b5d-cbf4-45c2-97c6-80ec96c6a906",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "id": "56e57075-b951-47e6-bf03-b2a56a4bf15a",
+      "ref": false
+    },
+    {
+      "source": "57d30b5d-cbf4-45c2-97c6-80ec96c6a906",
+      "target": "172a13cd-1e12-48af-aa0f-092d69cf336b",
+      "sourceHandle": "l",
+      "targetHandle": "r",
+      "id": "95c79b7a-799a-4b97-aa79-b5f04757ca2b",
+      "ref": false
+    },
+    {
+      "source": "172a13cd-1e12-48af-aa0f-092d69cf336b",
+      "target": "2c8eeb72-b646-4023-898c-1e0645e4e967",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "id": "7aa29a5f-67d2-43bd-a7c7-223933578eb7",
+      "ref": false
+    }
+  ],
+  "goal": 90,
+  "bank": [
+    {
+      "id": "idea-libretas",
+      "title": "Plano de la libreta",
+      "kind": "Idea",
+      "status": "Nota",
+      "x": 370,
+      "y": 630,
+      "color": "#ffba69",
+      "html": "<p>Grabar un detalle del dibujo para acompañar el cierre.</p>"
+    }
+  ],
+  "resources": [
+    {
+      "id": "referencia01",
+      "name": "Registro de uso del móvil",
+      "status": "Pendiente",
+      "node": "44c0a9ba-22e3-4613-b2ca-490aba3c1964",
+      "quote": "Abrí los ajustes de mi móvil.",
+      "notes": "Comparar el tiempo de uso antes y después del reto. Añadir las dos capturas y revisar la cifra antes de grabar."
+    }
+  ]
+}

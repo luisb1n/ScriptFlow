@@ -1,0 +1,97 @@
+body{--amber:#ffc174;--mint:#66dec0;--lav:#c1acff}
+.draft{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);min-height:0;flex:1;position:relative}
+.draft .paper{grid-row:2;grid-column:1;min-width:0;scroll-padding-block:40px 130px}
+.quiet .draft{display:flex}
+.storytools,.conhead,.pairhead,.confilters,.join,.hintbuttons,.storynote{display:flex;align-items:center}
+.storytools{grid-row:1;grid-column:1/-1;background:#171922;padding:5px 18px;gap:6px;border-bottom:1px solid var(--border)}
+.storytools button{font-weight:600;font-size:12px;gap:6px;padding:7px 10px}
+.storytools .inspect{margin-left:auto}
+.storytools .inspect[aria-pressed=true]{color:#e1d7ff;background:#362c54}
+.inspect b,.review b,.storybadge{font-weight:600;background:#223e3c;color:var(--mint);padding:2px 7px;border-radius:6px;font-size:11px}
+.review{left:auto;right:17px;top:18px}
+.review b{padding:4px 8px}
+.storybadge{position:absolute;bottom:9px;right:14px;border:1px solid #40746b;gap:5px;font-size:12px}
+.storybadge:hover{background:#224749;box-shadow:0 0 0 1px white}
+.warn,.inspect b.warn,.review b.warn{background:#4b3425;color:#ffca83;border-color:#9e6d39}
+.tiptap mark[data-story],.setup,.payoff,.from,.to{--ink:var(--lav)}
+.react-flow__edge-textwrapper{pointer-events:all;cursor:pointer}
+.tiptap mark[data-role=setup],.setup{--ink:var(--amber)}
+.tiptap mark[data-role=payoff],.payoff{--ink:var(--mint)}
+.storytools button:not(.inspect),.hintbuttons .setup{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,#191c26)}
+.storytools button:not(.inspect):hover,.hintbuttons .setup:hover{background:color-mix(in srgb,var(--ink) 21%,#191c26)}
+.tiptap mark[data-story]{color:inherit;background:color-mix(in srgb,var(--ink) 15%,transparent);box-shadow:inset 0 -2px var(--ink);border-radius:3px;padding-bottom:1px}
+.paper .tiptap mark:hover{background:color-mix(in srgb,var(--ink) 24%,transparent)}
+.quiet .tiptap mark[data-story]{box-shadow:none;background:none}
+.connections{grid-column:2;grid-row:2;border-left:1px solid var(--border);width:clamp(306px,25vw,368px);border-right:0;min-height:0;overflow:hidden}
+.conhead{padding:12px 12px 8px 18px;justify-content:space-between}
+.confilters{justify-content:space-between;gap:1px;padding:0 12px 12px;border-bottom:1px solid var(--border)}
+.confilters button{font-size:11.5px;padding:7px 6px;color:#b3b9cd}
+.confilters [aria-pressed=true]{color:#d9caff;background:#352d4d}
+.pairs{padding:0 14px 60px;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#464656 transparent}
+.guide,.noitems,.pair p{color:#abb2c7;font-size:12.5px;line-height:1.52;margin:14px 3px}
+.guide strong{color:#dadcea;font-weight:600}
+.previewText,.quote span{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere}
+.noitems{text-align:center;padding:25px 8px}
+.noitems>svg{display:block;margin:4px auto 13px;color:var(--lav)}
+.noitems button,.resetHints{color:var(--lav);margin:8px auto}
+.pair{margin-bottom:12px;background:#20232e;border:1px solid #343845;border-radius:12px;overflow:hidden;padding:5px 6px 9px}
+.pair.chosen{border-color:#9477dd;box-shadow:0 0 0 1px #a279ff3b}
+.pairhead{padding:1px 0 4px 7px;gap:8px;color:#b9bed0;font-size:12px}
+.pairhead b{font-size:11px;letter-spacing:.5px}
+.pairhead span{color:var(--mint);display:inline-flex;align-items:center;gap:4px}
+.issue .pairhead span{color:var(--amber)}
+.reference .pairhead span{color:var(--lav)}
+.pairhead button{padding:7px;color:#929ab0;margin-left:auto}
+.pairhead button:hover{color:#ff97a8}
+.quote{width:100%;overflow:hidden;white-space:normal;display:block;text-align:left;padding:7px 9px;line-height:1.48;color:#e7e9f1}
+.quote small{font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#acb3c9;margin-bottom:4px}
+.quote small b{font-size:11px;text-transform:uppercase;margin-right:7px;color:var(--ink);letter-spacing:.5px}
+.quote:hover{background:#303443}
+.join{justify-content:space-between;color:#858fa8;padding-left:9px}
+.join button{font-size:11px;color:#9fa6ba;padding:5px 9px}
+.join button:hover{color:#fff}
+.pair p{color:var(--amber);margin:5px 9px}
+.attach{justify-content:center;width:calc(100% - 12px);margin:6px auto 0;padding:8px;border:1px dashed #515872;font-size:12px}
+.attach.ready{background:#46386b;color:#e9e3ff;border:1px solid #775bb3}
+.hint small{display:flex;gap:4px;align-items:center;color:var(--lav)}
+.hintbuttons{justify-content:space-between;padding:3px 7px 0}
+.hintbuttons button{font-size:12px}
+.storynote{position:absolute;z-index:7;bottom:16px;left:50%;transform:translateX(-50%);max-width:95%;width:max-content;gap:10px;padding:8px 10px 8px 16px;background:#302a48;border:1px solid #615087;box-shadow:0 5px 16px #0005;border-radius:9px;font-size:13px;color:#eee7ff}
+.storynote button{padding:4px}
+.draft:has(.connections) .column{padding-inline:clamp(23px,3vw,46px)}
+@media(max-width:1150px){
+ .draft:has(.connections) .column{padding-inline:24px}
+ .draft:has(.connections) .docTitle h1{font-size:26px}
+ .draft:has(.connections) .tiptap{font-size:17px}
+}
+@media(max-width:1000px){
+ main:has(.connections) .outline{display:none}
+ .storytools{padding-inline:8px;gap:4px}
+ .storytools button{padding-inline:7px}
+ .review{top:auto;bottom:72px}
+}
+@media(max-width:760px){
+ .draft:has(.connections){grid-template-rows:auto minmax(0,1fr) minmax(0,40%)}
+ .connections{grid-row:3;grid-column:1;width:100%;border-top:1px solid #424457;border-left:none}
+ .conhead{padding:3px 10px 0 15px}
+ .conhead h2{font-size:13px}
+ .conhead button{padding:5px}
+ .confilters{justify-content:flex-start;padding:0 10px 4px}
+ .confilters button{padding-block:5px}
+ .pairs{padding-bottom:12px}
+ .guide{margin-block:7px}
+ .storynote{bottom:calc(40% + 4px);font-size:11px;padding:4px 7px}
+ .review{bottom:auto;top:16px;right:8px}
+ .review button{font-size:0;gap:3px;padding:8px 4px}
+ .review b{font-size:10px;padding:4px}
+ .storytools{gap:3px}
+ .storytools button{padding:7px 6px;font-size:11.5px}
+ .storytools .inspect span{display:none}
+ .draft:has(.connections) .column{padding-inline:16px}
+}
+@media(max-width:420px){
+ .storytools{padding-inline:4px}
+ .storytools button{gap:4px;padding-inline:5px}
+ .storytools button svg{width:13px}
+ .inspect b{padding-inline:5px}
+}
