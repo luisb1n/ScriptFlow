@@ -18,11 +18,11 @@ function Pair({item:t,active,go,attach,remove,canMark}){
  <div className="pairhead">
  <b>#{t.num}</b>
  {t.status?<span>{t.status}</span>:<span><Check size={13}/> {t.ref?'Referencia':'Resuelto'}</span>}
- <button title="Eliminar marcas sin borrar texto" onMouseDown={preserve} onClick={()=>remove(t.id)}><Trash2 size={14}/></button>
+ <button data-action="remove" title="Eliminar marcas sin borrar texto" onMouseDown={preserve} onClick={()=>remove(t.id)}><Trash2 size={14}/></button>
  </div>
  {t.a&&<Point point={t.a} go={()=>go(t,t.a)}/>}
  {t.a&&t.b&&<div className="join">{t.status?<ArrowUpDown size={14}/>:t.a.order<t.b.order?<ArrowDown size={14}/>:<ArrowUp size={14}/>}
- <button title={t.ref?'Quitar destino':'Quitar payoff'} onMouseDown={preserve} onClick={()=>remove(t.id,t.b.role)}><Unlink size={12}/>{t.ref?'Quitar destino':'Quitar payoff'}</button></div>}
+ <button data-action="remove" title={t.ref?'Quitar destino':'Quitar payoff'} onMouseDown={preserve} onClick={()=>remove(t.id,t.b.role)}><Unlink size={12}/>{t.ref?'Quitar destino':'Quitar payoff'}</button></div>}
  {t.b&&<Point point={t.b} go={()=>go(t,t.b)}/>}
  {(!t.a||!t.b)&&<button className={'attach '+(canMark?'ready':'')} onMouseDown={preserve}
  onClick={()=>attach(t.id,missing)}><Plus size={14}/>{canMark?'Usar selección como ':'Asignar '}{labels[missing]}</button>}
@@ -49,18 +49,22 @@ export function Connections({editor,report,request,nodes,quiet,left,right}){
  }
  useEffect(()=>{
   if(!editor)return
+  if(request&&!request.id)toggle(true)
   if(request?.id){
    const t=items.find(x=>x.id===request.id)
    if(t){show(t.id);findPoint(editor,t.id,(t.a||t.b).role)}
   }
+  let pending
   const onClick=e=>{
+   clearTimeout(pending)
+   if(e.target.closest('.visualRef'))return
    const el=e.target.closest('mark[data-story]')
-   if(el)show(el.dataset.story)
+   if(el&&e.detail<2)pending=setTimeout(()=>{if(editor.state.selection.empty)show(el.dataset.story)},260)
   }
   const dom=editor.view.dom
   dom.addEventListener('click',onClick)
-  return()=>dom.removeEventListener('click',onClick)
- },[editor])
+  return()=>{clearTimeout(pending);dom.removeEventListener('click',onClick)}
+ },[editor,request])
  useEffect(()=>{
   const clear=()=>{tell('');choose(false)}
   editor?.on('selectionUpdate',clear)

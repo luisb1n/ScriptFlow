@@ -1,0 +1,67 @@
+@media screen{
+/* The paper sits behind the text so the four connection handles stay accessible. */
+.board article[data-level].sticky{
+ --sheet:color-mix(in srgb,var(--note) 76%,#fff7c9);
+ border-color:transparent;border-style:solid;border-radius:2px;background:transparent;
+ box-shadow:none;filter:drop-shadow(1px 4px 3px #35290925);isolation:isolate
+}
+.board article[data-level].sticky:before{
+ content:'';position:absolute;inset:-1px;z-index:-1;
+ background:linear-gradient(0deg,#ffffff33,transparent 76%,#8262000e 76%),var(--sheet);
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 23px),calc(100% - 23px) 100%,0 100%)
+}
+.board article[data-level].sticky:after{
+ content:'';position:absolute;right:-1px;bottom:-1px;width:24px;height:24px;pointer-events:none;
+ background:linear-gradient(135deg,#ffffffaa,transparent 65%),color-mix(in srgb,var(--sheet) 78%,#795718);
+ clip-path:polygon(0 0,100% 0,0 100%)
+}
+.board article[data-level].sticky .tag:before{
+ content:'';position:absolute;width:52px;height:14px;top:-6px;left:50%;transform:translateX(-50%) rotate(-5deg);
+ background:#e4d7af99;border-inline:1px dashed #b4a88377;pointer-events:none
+}
+.board article[data-level].sticky h3{font-family:var(--interface);font-style:italic;font-weight:650;letter-spacing:-.25px}
+.board article[data-level].sticky .storybadge{right:24px}
+.board article[data-level].sticky:hover{filter:drop-shadow(1px 6px 5px #35290938)}
+.board article[data-level].sticky.active,.board .selected article[data-level].sticky{outline:2px solid #3658ed;outline-offset:3px}
+.board .sticky .react-flow__handle{z-index:2}
+.paneBody .unit.bankNote{border-left:5px solid #ffe478}
+.rail button[title="Atajos de teclado"]{display:none}
+.rail button.helpTrigger:last-child{display:flex;border-top:1px solid var(--border);color:#9eafff}
+.rail button.helpTrigger svg{stroke-width:2}
+.helpGuide{width:min(1090px,96vw);max-width:96vw;max-height:92dvh;padding:0;border:0;border-radius:18px;box-shadow:0 20px 110px #0e174666;color:#172143;background:white;font-family:var(--interface);overflow:hidden}
+.helpGuide[open]{display:flex;flex-direction:column}
+.helpGuide::backdrop{background:#101a38a6;backdrop-filter:blur(3px)}
+.helpGuide button{color:#3f5070;font-weight:600}
+.helpGuide button:enabled:hover{background:#edf2ff;color:#2446bd}
+.guideTop,.guideBottom,.guideTopics{display:flex;align-items:center;gap:8px;padding:14px 24px;flex:none}
+.guideTop{color:#3658ed}
+.guideTop h2{font-size:19px;color:#192440;letter-spacing:-.4px}
+.guideTop button{margin-left:auto}
+.guideTopics{border-block:1px solid #e5e9f1;overflow:auto;background:#f9fafe;padding-block:9px}
+.guideTopics button{padding:10px 14px;gap:7px}
+.guideTopics [aria-pressed=true]{background:#e2eaff;color:#2449cf}
+.guideBody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);align-items:center;gap:28px;padding:28px;overflow:auto;min-height:0}
+.guideBody h3{font-size:23px;white-space:normal;margin:0 0 20px;letter-spacing:-.75px;color:#172143}
+.guideBody ol{padding:0;margin:0;list-style:none;counter-reset:step}
+.guideBody li{padding-left:34px;position:relative;counter-increment:step;line-height:1.45}
+.guideBody li:before{content:counter(step);position:absolute;left:0;top:-1px;background:#eaf0ff;color:#2d50d9;width:23px;line-height:23px;text-align:center;border-radius:50%;font-weight:700;font-size:12px}
+.guideBody p{margin:4px 0 16px;font-size:14px;color:#4b5973}
+.guideBody li:last-child p{margin-bottom:0}
+.guidePicture{display:block;position:relative;overflow:hidden;cursor:zoom-in;border-radius:10px;padding:0;border:1px solid #dbe1ef;box-shadow:0 5px 18px #17204512}
+.guidePicture img{width:100%;display:block}
+.guidePicture span{position:absolute;right:12px;bottom:12px;background:#172143e8;color:white;padding:8px;display:flex;border-radius:50%}
+.helpGuide.enlarged{width:96vw}
+.enlarged .guideBody{display:block;padding:0 12px 12px}
+.enlarged .guidePicture{cursor:zoom-out;width:max(100%,960px)}
+.guideBottom{border-top:1px solid #e5e9f1;justify-content:space-between;font-size:13px;color:#596686}
+.guideBottom button:last-child{background:#3658ed;color:white;padding-inline:16px}
+.helpGuide .guideBottom button:last-child:hover{background:#2644c9;color:white}
+@media(max-width:800px){.guideBody{display:block;padding:18px}.guidePicture{width:100%;margin:0 auto 18px}.guideTopics,.guideBottom,.guideTop{padding:10px 12px}.guideTopics button{padding:8px}.guideBody h3{font-size:20px}}
+}
+.mobileGuide{display:none}
+.guidePicture .guideFocus{display:block;position:absolute;box-shadow:0 0 0 2px #3759f2,0 0 0 4px #fff9;border-radius:5px;pointer-events:none;background:none}
+@media screen and (max-width:760px){
+ body:not(:has(.liveStudio)) .mobileGuide{display:flex;position:fixed;top:54px;left:9px;z-index:12;padding:7px;background:#fff;border:1px solid #dbe2f1;color:#3455cf}
+}
+@media screen and (max-width:960px){.rail button[title="Atajos de teclado"]{display:flex}}
+

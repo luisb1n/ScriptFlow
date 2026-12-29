@@ -1,0 +1,96 @@
+@media screen{
+:is(.mapping,.writing:not([data-paper=night])),.board{
+ --canvas:#f6f7fa;--ink:#172040;--slate:#53607a;--line:#e1e5ed;--blue:#3658ed;
+ --float:0 2px 5px #1720440a,0 5px 18px #1720440e,0 0 0 1px #192f590a;
+}
+:is(.mapping,.writing:not([data-paper=night])){background:radial-gradient(#c8cedb 1px,transparent 1.2px) 0 0/24px 24px var(--canvas)}
+:is(.mapping,.writing:not([data-paper=night]))>header,:is(.mapping,.writing:not([data-paper=night])) main>:is(.rail,.outline,.editor),.board .bar,.board .mapFilter{
+ color-scheme:light;color:var(--ink);background:white;box-shadow:var(--float);border:0;
+ --border:var(--line);--muted:var(--slate);--surface:white;
+}
+:is(.mapping,.writing:not([data-paper=night]))>header{padding-inline:16px;box-shadow:0 1px 0 var(--line)}
+:is(.mapping,.writing:not([data-paper=night])) header .brand{border-color:var(--line);font-weight:800}
+:is(.mapping,.writing:not([data-paper=night])) header .brand svg{background:#ffd538;color:#161831;border-radius:8px}
+:is(.mapping,.writing:not([data-paper=night])) header .project,:is(.mapping,.writing:not([data-paper=night])) header .project svg{color:var(--ink)}
+:is(.mapping,.writing:not([data-paper=night])) header .saved,:is(.mapping,.writing:not([data-paper=night])).liveStudio header .online{color:#157253}
+:is(.mapping,.writing:not([data-paper=night])) header nav,:is(.mapping,.writing:not([data-paper=night])) .tabs{background:#f2f4f9;border:0;border-radius:9px}
+:is(.mapping,.writing:not([data-paper=night])) header :is(.keycircle,.hostIndicator){background:white;border-color:var(--line);color:var(--ink)}
+:is(.mapping,.writing:not([data-paper=night])) header>.shareButton{background:var(--blue);color:white;border:0;padding:11px 15px;border-radius:8px}
+:is(.mapping,.writing:not([data-paper=night])) header>.shareButton:hover{background:#2845cd}
+:is(.mapping,.writing:not([data-paper=night])) header>.primary{background:white;color:var(--ink);box-shadow:inset 0 0 0 1px #ccd3e0}
+:is(.mapping,.writing:not([data-paper=night])) header>.primary:hover{background:#f1f5ff}
+:is(.mapping,.writing:not([data-paper=night])) header>button:not(.primary,.shareButton,.hostIndicator),:is(.mapping,.writing:not([data-paper=night])) nav button,
+:is(.mapping,.writing:not([data-paper=night])) main :is(.rail,.outline,.editor) button:not(.palette button,.preferences button,.speed button,.primary),.board .bar button{color:var(--ink)}
+:is(.mapping,.writing:not([data-paper=night])) :is(nav,.tabs,.importance,.board .bar) button[aria-pressed=true]{color:#244cd7;background:#e4ecff;box-shadow:none}
+:is(.mapping,.writing:not([data-paper=night])) :is(header,.rail,.outline,.editor) button:not(.primary,.shareButton,.menu button,.palette button,.preferences button):enabled:hover,
+.board .bar button:enabled:hover{color:#244cd7;background:#eef3ff}
+:is(.mapping,.writing:not([data-paper=night])) header .menu,:is(.mapping,.writing:not([data-paper=night])) .editor .preferences,:is(.mapping,.writing:not([data-paper=night])) .speed{color:#f3f4fb;--muted:#acb2c6;--border:#383b4b}
+:is(.mapping,.writing:not([data-paper=night])) main>.outline,:is(.mapping,.writing:not([data-paper=night])) main>.editor{border-radius:14px;margin:16px 0;z-index:6}
+:is(.mapping,.writing:not([data-paper=night])) main>.editor{margin-right:16px;border-top:4px solid var(--tone)}
+:is(.mapping,.writing:not([data-paper=night])) .editor :is(.row h2,.importance small),:is(.mapping,.writing:not([data-paper=night])) .item small{color:color-mix(in srgb,var(--tone) 52%,#111731)}
+:is(.mapping,.writing:not([data-paper=night])) .editor .line select,.board .bar select,.board .mapFilter :is(input:not([type=checkbox]),select){color:var(--ink);background:#f7f9fd;border:1px solid #d7deeb}
+:is(.mapping,.writing:not([data-paper=night])) .editor .importance>div{color:var(--slate)}
+:is(.mapping,.writing:not([data-paper=night])) .editor .importance>div:last-child{background:#f4f6fa;border-color:var(--line)}
+:is(.mapping,.writing:not([data-paper=night])) .editor :is(.tiptap,input,.palette button:last-child),:is(.mapping,.writing:not([data-paper=night])) .outline .item b{color:var(--ink)}
+:is(.mapping,.writing:not([data-paper=night])) .editor .tiptap mark[data-story]{background:color-mix(in srgb,var(--ink) 32%,transparent);color:#141d39}
+:is(.mapping,.writing:not([data-paper=night])) .outline .item section,:is(.mapping,.writing:not([data-paper=night])) .outline .row small,:is(.mapping,.writing:not([data-paper=night])) .outline .pace>button{background:#f3f5fa;color:var(--slate)}
+:is(.mapping,.writing:not([data-paper=night])) .outline .pace>button strong,:is(.mapping,.writing:not([data-paper=night])) .outline .item time{color:var(--slate)}
+:is(.mapping,.writing:not([data-paper=night])) .outline .pace>button span{color:#3150d5;border-color:var(--line)}
+:is(.mapping,.writing:not([data-paper=night])) .outline .item>svg{color:#a3aabe}
+:is(.mapping,.writing:not([data-paper=night])) .outline .item.current{background:color-mix(in srgb,var(--tone) 18%,white)}
+:is(.mapping,.writing:not([data-paper=night])) .outline .item:hover{background:#f4f6fc}
+:is(.mapping,.writing:not([data-paper=night])) main .outline button.new{background:white;color:#3454d2;border-color:#b5c5ef}
+@media(min-width:761px){
+ :is(.mapping,.writing:not([data-paper=night])):not(.dual) main .rail{align-self:center;width:50px;margin:0 14px;max-height:calc(100% - 32px);padding:6px;gap:4px;border-radius:12px}
+ :is(.mapping,.writing:not([data-paper=night])):not(.dual) main .rail button{width:38px;height:38px;border-radius:7px;margin-top:0}
+ :is(.mapping,.writing:not([data-paper=night])):not(.dual) main .rail button svg{width:21px;height:21px;stroke-width:1.8}
+ :is(.mapping,.writing:not([data-paper=night])) main .rail button span,:is(.mapping,.writing:not([data-paper=night])) .rail button:before{display:none}
+ :is(.mapping,.writing:not([data-paper=night])) main .rail button[title=Colaborar]{background:#e7edff;color:var(--blue)!important}
+ :is(.mapping,.writing:not([data-paper=night])) .rail button:nth-child(6){border-top:1px solid var(--line)}
+}
+@media(min-width:1001px){:is(.mapping,.writing:not([data-paper=night])) main>.outline{width:244px}}
+@media(max-width:1000px){:is(.mapping,.writing:not([data-paper=night])) main>.outline{left:12px;z-index:8}:is(.mapping,.writing:not([data-paper=night])) main>.editor{height:calc(100% - 32px);z-index:9}}
+.board{background:var(--canvas);color:var(--ink)}
+.board .bar{border-radius:10px;gap:3px;padding:5px}
+.board .bar em{border-color:#d7deeb}
+.board .bar.bottom{left:auto;right:16px;bottom:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.board .mapFilter{left:auto;right:16px;bottom:74px}
+.board .empty{color:var(--slate)}
+.board .act,.board .act.folded{background:color-mix(in srgb,var(--tone) 11%,#ffffffaa);border-radius:9px}
+.board .act :is(button,small,span){color:#394366}
+.board .react-flow__minimap{box-shadow:var(--float);border-radius:10px;overflow:hidden}
+.board article[data-level]{
+ background:color-mix(in srgb,var(--tone) 63%,white);color:var(--ink);border-color:#1a264111;
+ border-radius:5px;box-shadow:0 2px 3px #0a14351a,0 6px 12px #0a14350d;
+}
+.board article[data-level].sticky{background:#ffec87}
+.board article[data-level].offscript{border-color:#26305166}
+.board article[data-level] .tag{background:transparent;border:0;color:#232948}
+.board article[data-level] .tag :is(span,button),.board article[data-level] h3{color:#171d36}
+.board article[data-level] .levelStar{background:#ffffff77}
+.board article[data-level] .excerpt,.board article[data-level] small{color:#2e3656;border-color:#1b284b24}
+.board article[data-level]:hover{box-shadow:0 5px 15px #13234521;border-color:#61739d66}
+.board article[data-level].active,.board .selected article[data-level]{box-shadow:0 0 0 2px white,0 0 0 4px var(--blue),0 8px 20px #23337c22}
+.board .react-flow .react-flow__handle{background:white;border:1.8px solid #536583;width:10px;height:10px}
+.board .react-flow .react-flow__handle:hover,.board .react-flow .active .react-flow__handle{background:#3557ed;border-color:white;box-shadow:0 0 0 1px #3557ed}
+.board .review b,.board .storybadge{background:#e1f8ee;color:#075e52;border-color:#2b755136}
+.board .review b.warn,.board .storybadge.warn{background:#fff3d7;color:#94470a;border-color:#98540a38}
+.board .liveBadges b{color:white}
+
+.writing:not([data-paper=night]) .script{--desk:#f1f3f8}
+.writing:not([data-paper=night]) .script :is(.ribbon,.status){background:white;color:#434e6a;border-color:#e1e5ed}
+.writing:not([data-paper=night]) .script .ribbon :is(.format,.storytools,em){border-color:#e1e5ed}
+.writing:not([data-paper=night]) .script .ribbon button:not(.preferences button){color:#273454}
+.writing:not([data-paper=night]) .script .ribbon .storytools button:not(.inspect){color:color-mix(in srgb,var(--ink) 48%,#101831)}
+.writing:not([data-paper=night]) .script .ribbon button:not(.preferences button):is(:enabled:hover,[aria-pressed=true]){color:#2245b8;background:#e9efff}
+.writing:not([data-paper=night]) .status .pace>button{background:#f3f5fa;color:#45516c}
+.writing:not([data-paper=night]) .status .pace>button strong{color:#182447}
+.writing:not([data-paper=night]) .status .pace>button span{color:#264abc;border-color:#c3cede}
+.writing:not([data-paper=night]) .script .paper .column{box-shadow:0 2px 12px #12204b12,0 0 0 1px #dfe3ec}
+.writing:not([data-paper=night]) .script .ribbon .inspect b.warn{background:#fff0d2;color:#814113}
+.writing:not([data-paper=night]) .script .ribbon .inspect b:not(.warn){background:#d9faee;color:#08584b}
+.writing:not([data-paper=night]) .outline{margin-right:12px}
+.writing:not([data-paper=night]) .rail span{display:none}
+.writing:not([data-paper=night]) .status .speed{color:#f3f4fb}
+@media(max-width:760px){.mapping main>.outline,.writing:not([data-paper=night]) main>.outline{left:0}}
+}

@@ -22,7 +22,7 @@ export const Sources=Extension.create({
        const i=text.indexOf(r.quote)
        if(i<0)continue
        const from=pos+offset+2+i
-       items.push(Decoration.inline(from,from+r.quote.length,{class:'sourceRef',title:r.name+' · Doble clic para ver fuentes'}))
+       items.push(Decoration.inline(from,from+r.quote.length,{class:r.cue?'visualRef':'sourceRef',title:r.cue?r.name+' · Doble clic para ver indicaciones':r.name+' · Doble clic para ver fuentes'}))
       }
      })
     })

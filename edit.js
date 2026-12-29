@@ -1,5 +1,6 @@
 import {DOMSerializer} from '@tiptap/pm/model'
 import {plain,uid,block,allNodes} from './vault'
+import {freePosition,sizeOf,atCenter,bounds} from './importance'
 export function alternative(editor,node,text){
  const {state}=editor,{$from,$to,empty}=state.selection
  if(empty||!$from.sameParent($to)||$from.node(1).attrs.key!==node.id||$from.node(2).type.name==='chapterTitle')return
@@ -26,13 +27,14 @@ export function splitAt(editor,node){
  return [a,b]
 }
 export function fresh(nodes,v){
- while(nodes.some(a=>Math.abs(a.x-v.x)<325&&Math.abs(a.y-v.y)<208))v.y+=232
- return v
+ return Object.assign(v,freePosition(nodes,v))
 }
 export function splitProject(p,n,parts){
  const i=p.nodes.indexOf(n),second=fresh(allNodes(p),{...n,id:uid(),title:n.title+' · 2',html:parts[1],alts:[],variant:'',x:n.x+380})
  const nodes=p.nodes.slice()
- nodes.splice(i,1,{...n,html:parts[0]},second)
+ const moved=c=>c.quote&&!plain(parts[0]).includes(c.quote)&&plain(parts[1]).includes(c.quote)
+ second.visuals=(n.visuals||[]).filter(moved)
+ nodes.splice(i,1,{...n,html:parts[0],visuals:(n.visuals||[]).filter(c=>!moved(c))},second)
  const links=p.links.map(l=>l.source===n.id?{...l,source:second.id}:l)
  links.push({id:uid(),source:n.id,target:second.id,sourceHandle:'r',targetHandle:'l'})
  const resources=p.resources.map(r=>r.node===n.id&&r.quote&&plain(second.html).includes(r.quote)?{...r,node:second.id}:r)
@@ -42,7 +44,7 @@ export function joinProject(p,n,next){
  const map=id=>id===next.id?n.id:id
  const links=p.links.map(l=>({...l,source:map(l.source),target:map(l.target)})).filter(l=>l.source!==l.target)
  const alts=[...(n.alts||[]).map(a=>({...a,html:a.html+next.html})),...(next.alts||[]).map(a=>({...a,html:n.html+a.html}))]
- const node={...n,html:n.html+next.html,alts}
+ const node={...n,html:n.html+next.html,alts,visuals:[...(n.visuals||[]),...(next.visuals||[]).map(c=>({...c,id:uid()}))]}
  return {links,nodes:p.nodes.filter(v=>v!==next).map(v=>v===n?node:v),resources:p.resources.map(r=>({...r,node:map(r.node)})),comments:p.comments.map(c=>({...c,node:map(c.node)}))}
 }
 export function replaceText(html,q,value){
@@ -59,17 +61,32 @@ export function template(name,which){
  return {name,nodes,links,id:uid()}
 }
 export function arrange(list,vertical){
- let x=0,y=0
+ let offset=0
+ const fixed=list.filter(n=>n.locked),placed=[]
  const pos=new Map(),blocks=new Map()
  for(const n of list){const k=n.group||'';if(!blocks.has(k))blocks.set(k,[]);blocks.get(k).push(n)}
  for(const group of blocks.values()){
   const width=Math.min(4,Math.ceil(Math.sqrt(group.length)))
-  group.forEach((n,i)=>{
+  const cells=group.map((n,i)=>{
    const row=Math.floor(i/width),col=row%2?width-1-i%width:i%width
-   pos.set(n.id,{x:x+(vertical?col:row)*380,y:y+(vertical?row:col)*235})
+   return {n,x:vertical?col:row,y:vertical?row:col,...sizeOf(n)}
   })
-  if(vertical)y+=Math.ceil(group.length/width)*235+120
-  else x+=Math.ceil(group.length/width)*380+100
+  function tracks(axis,dimension,gap){
+   const sizes=[]
+   for(const c of cells)sizes[c[axis]]=Math.max(sizes[c[axis]]||0,c[dimension])
+   let cursor=0
+   return sizes.map(size=>{const mid=cursor+size/2;cursor+=size+gap;return mid})
+  }
+  const xs=tracks('x','width',86),ys=tracks('y','height',68)
+  const start=offset
+  for(const cell of cells){
+   const {n,x,y}=cell
+   const point=atCenter({x:xs[x]+(vertical?0:start),y:ys[y]+(vertical?start:0)})
+   const spot=n.locked?n:fixed.length?freePosition([...fixed,...placed],{...n,...point}):point
+   if(!n.locked){pos.set(n.id,spot);placed.push({...n,...spot})}
+   const box=bounds({...n,...spot})
+   offset=Math.max(offset,vertical?box.y+box.height+140:box.x+box.width+140)
+  }
  }
  return n=>n.locked?n:{...n,...pos.get(n.id)}
 }

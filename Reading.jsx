@@ -5,7 +5,7 @@ import serif from '@fontsource-variable/source-serif-4/LICENSE?raw'
 import sans from '@fontsource-variable/dm-sans/LICENSE?raw'
 
 const key='scriptflow.reading.1'
-const initial={font:'courier',paper:'ivory',size:19,height:1.55}
+const initial={font:'serif',paper:'ivory',size:19,height:1.55,pages:true}
 const fonts=[['courier','Courier Prime','Guion'],['serif','Source Serif 4','Editorial'],['sans','DM Sans','Moderna']]
 const tones=[['ivory','Marfil'],['white','Blanco'],['night','Noche']]
 const heights=[1.35,1.55,1.8]
@@ -13,7 +13,7 @@ export function useReading(){
  const [settings,set]=useState(()=>{
   try{
    const d=JSON.parse(localStorage.getItem(key))
-   if(fonts.some(([v])=>v===d?.font)&&tones.some(([v])=>v===d.paper)&&heights.includes(d.height)&&Number.isInteger(d.size)&&d.size>=15&&d.size<=26)return d
+  if(fonts.some(([v])=>v===d?.font)&&tones.some(([v])=>v===d.paper)&&heights.includes(d.height)&&Number.isInteger(d.size)&&d.size>=15&&d.size<=26)return {...initial,...d}
   }catch{}
   return initial
  })
@@ -38,6 +38,7 @@ export function Appearance({reading}){
  onMouseDown={e=>e.preventDefault()} onClick={()=>show(!open)}>Aa</button>
  {open&&<div className="preferences" role="dialog" aria-label="Apariencia del guion" onMouseDown={e=>e.preventDefault()}>
  <div className="prefsHead"><b>Apariencia del guion</b><button title="Cerrar apariencia" onClick={()=>show(false)}><X size={16}/></button></div>
+ <div className="prefRow"><b>Vista</b>{[true,false].map(pages=><button key={String(pages)} aria-pressed={s.pages===pages} onClick={()=>set({...s,pages})}>{pages?'Páginas':'Continua'}</button>)}</div>
  <div className="fontList">
  {fonts.map(([font,name,use])=><button key={font} data-font={font} aria-pressed={s.font===font} onClick={()=>set({...s,font})}>
  <span>{name}</span><small>{use}</small>{s.font===font&&<Check size={15}/>}</button>)}

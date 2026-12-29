@@ -1,0 +1,41 @@
+#root header .barToggle{flex:none;width:25px;height:29px;padding:0;justify-content:center;background:#8992a51c;border-radius:7px;color:inherit}
+#root header .barToggle:hover{background:#8992a53b}
+@media screen {
+ #root header.compactBar{
+  --chip:#fff;--lift:0 1px 4px #20263a1a,0 0 0 1px #20263a0a;
+  height:42px;padding:0 9px;gap:6px;flex-wrap:nowrap;justify-content:flex-start;
+  background:#f2f4f8;border:0;box-shadow:none
+ }
+ #root .writing[data-paper=ivory]:not(.dual) header.compactBar{background:#eeeae1;--chip:#fffcf6}
+ #root .writing[data-paper=night] header.compactBar{background:#14151e;--chip:#292b37}
+ #root :not(.quiet)>header.compactBar~main{height:calc(100dvh - 42px)}
+ #root header.compactBar>:is(button,nav,.brand){
+  height:31px;min-height:0;padding:0 7px;gap:0;border:0;border-radius:8px;box-shadow:var(--lift);flex:none
+ }
+ #root header.compactBar>:is(button:not(.primary,.shareButton),nav,.brand){background:var(--chip)}
+ #root header.compactBar>.brand,#root header.compactBar>.shareButton,#root header.compactBar>.primary{font-size:0}
+ #root header.compactBar>.brand img{width:24px;height:24px}
+ #root header.compactBar nav{display:flex;padding:2px;margin:0}
+ #root header.compactBar nav button{min-height:0;height:27px;padding:0 9px;font-size:12px;gap:5px}
+ #root header.compactBar>.project{position:absolute;left:50%;transform:translateX(-50%);display:flex;max-width:calc(100% - 790px);font-size:13px;gap:4px}
+ #root header.compactBar>.menu{top:40px}
+ #root header.compactBar>.saved,#root header.compactBar>.error{margin-left:auto}
+ #root header.compactBar>.participants{max-width:110px;overflow:auto;scrollbar-width:none}
+ #root header.compactBar>.participants button{flex:none}
+ #root header.compactBar>.barToggle{margin-left:0;padding:0}
+ @media(max-width:1050px){
+  #root header.compactBar nav button{font-size:0;gap:0}
+  #root header.compactBar>.project{max-width:calc(100% - 600px)}
+  #root .liveStudio header.compactBar>.project{max-width:calc(100% - 755px)}
+ }
+ @media(max-width:820px){
+  #root header.compactBar{gap:3px;padding:0 3px}
+  #root header.compactBar>.project{position:static;transform:none;max-width:20vw}
+  #root header.compactBar>button:not(.brand,.project,.shareButton,.primary,.barToggle){display:none}
+  #root header.compactBar>.participants{max-width:45px}
+ }
+ @media(max-width:560px){
+  #root header.compactBar>.project b,#root .liveStudio header.compactBar>.brand,#root .liveStudio header.compactBar>.project{display:none}
+  #root header.compactBar nav button{padding:0 5px}
+ }
+}

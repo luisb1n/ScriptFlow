@@ -1,0 +1,102 @@
+.liveLobby{min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#2a2340,#101117 72%);padding:16px}
+.liveLobby .pane{width:min(480px,100%);height:auto;max-height:94dvh}
+.liveLobby h1{font:600 32px var(--book);margin:6px 0}
+.liveLobby h2{margin-bottom:18px}
+.liveForm b,.participants{display:flex;align-items:center;gap:8px}
+.liveForm b{color:#c8b5ff}
+.liveForm label{font-size:13px;display:block;margin:0}
+.liveForm .roomShortcut{margin-left:auto;color:#cab8ff}
+.paneBody .liveForm p{font-size:13px;line-height:1.4}
+.paneBody .liveForm{gap:10px}
+.liveForm input{display:block;width:100%;margin-top:4px}
+.liveForm button[aria-pressed=true]{background:#44336e;color:white}
+.liveForm [role=alert],.liveStudio .offline{color:#ffc289}
+.liveForm .serverPanel,.hostPopup .serverPanel{border:1px solid #41445a;border-radius:12px;background:#181a24;padding:14px;display:grid;gap:12px}
+.serverPanel.online{border-color:#39665e}
+.serverPanel .hostTitle,.hostActions,.hostIndicator,.liveForm label.check{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.serverPanel .hostTitle{font-size:14px;color:#c4c7d7}
+.serverPanel .hostTitle small{margin-left:auto}
+.serverPanel:is(.local,.online) .hostTitle,.hostIndicator{color:#88dec9}
+.serverPanel .hostActions button{font-size:13px;padding:9px 12px}
+.serverPanel p,.liveForm .serverPanel p{font-size:13px;color:#abb1c9;margin:0;line-height:1.5}
+.liveForm label.check{margin:0;cursor:pointer}
+.liveForm label.check input{width:auto;margin:0;accent-color:var(--accent)}
+.hostPopup{position:absolute;right:14px;top:66px;z-index:20;width:min(425px,95%);background:#242633;border:1px solid #383a50;box-shadow:0 12px 40px #0006;border-radius:12px;padding:8px}
+.hostPopup>button{margin-left:auto}
+.hostToggle,.hostIndicator{background:#282c36;font-size:12px}
+.liveForm .roomList{padding-top:10px;border-top:1px solid #383a50}
+.roomList .savedRoom .line{flex-wrap:wrap}
+.liveForm .savedRoom{background:#1a1c27}
+.serverPanel:is(.starting,.connecting,.loading,.stopping) .hostTitle svg{animation:hostBusy 1.4s linear infinite}
+@keyframes hostBusy{to{transform:rotate(360deg)}}
+.liveStudio header{height:68px}
+.liveStudio main{height:calc(100dvh - 68px)}
+.liveStudio header strong{font-weight:500;font-size:13px}
+.liveStudio .online{color:#6ce0be}
+.liveStudio .participants{flex:1;overflow:auto}
+.liveStudio .participants button{border-left:3px solid;padding:5px 9px;white-space:nowrap;border-radius:3px}
+.liveStudio .participants button:disabled{opacity:.9}
+.savedRoom{border:1px solid #494059;border-radius:9px;padding:12px;margin:10px 0}
+.savedRoom small{display:block;overflow-wrap:anywhere;margin:4px 0}
+.sessionTools{height:46px;background:#161720;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding:0 16px;overflow-x:auto}
+.sessionTools .endRoom{margin-left:auto;color:#ffadac}
+.sessionTools small{margin-left:12px}
+.sessionTools .following,.liveStudio .participants [aria-pressed=true],.sessionTools button[aria-pressed=true]{background:#382f51;color:#d5c6ff}
+.liveStudio .sessionTools+main{height:calc(100dvh - 114px)}
+.liveMapping .script{display:none}
+.liveStudio .board .bar.top{max-width:90%;flex-wrap:wrap}
+.liveBadges{position:absolute;left:6px;top:-22px;display:flex;gap:4px;pointer-events:none}
+.liveBadges b{font:600 13px var(--interface);border-radius:6px 6px 0 0;color:#fff;padding:2px 8px}
+.liveStudio .bar select{font-size:12px;padding:7px}
+.liveHistory{width:min(365px,95vw);flex:none;border-left:1px solid var(--border);padding:0 14px}
+.liveHistory .row{padding:16px 0}
+.liveHistory .line{display:flex;align-items:center;justify-content:space-between}
+.liveHistory .scroll{padding:0 2px 15px}
+.liveRevision{padding:13px;margin:8px 0;border-radius:10px;background:#232532;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.liveRevision time{display:block;font-size:11px;color:#aeb2c6}
+.liveRevision summary{color:#bfa9ff;cursor:pointer}
+.liveRevision del{color:#ffacae;background:#542f40}
+.liveRevision ins{color:#97f3cc;background:#144839;text-decoration:none}
+.liveRevision p,.liveRevision pre{white-space:pre-wrap;max-height:200px;overflow:auto}
+.liveRevision details>div{margin:10px 0;padding-top:8px;border-top:1px solid #404151}
+.liveStudio .liveUrl{position:absolute;right:2%;top:70px;z-index:20;background:#262831;width:min(96%,720px);padding:14px}
+.liveStudio .collaboration-carets__caret{border-left:2px solid;position:relative;margin:0 -1px;pointer-events:none;word-break:normal}
+.liveStudio .collaboration-carets__label{position:absolute;top:-1.55em;left:-2px;white-space:nowrap;color:white;font:600 11px var(--interface);letter-spacing:0;text-transform:none;border-radius:3px 3px 3px 0;padding:2px 5px;z-index:3}
+@media(max-width:820px){
+ .liveStudio .sessionTools+main{height:calc(100dvh - 146px)}
+ .sessionTools small{display:none}
+ .sessionTools{padding:0 4px}
+ .liveHistory{position:absolute;right:0;bottom:0;top:146px;z-index:9}
+ .liveStudio header{height:100px;flex-wrap:wrap;justify-content:center;padding:6px}
+ .liveStudio main{height:calc(100dvh - 100px)}
+ .liveStudio .participants{min-width:40%;font-size:12px}
+ .liveStudio header .brand{display:none}
+ .liveStudio header button{font-size:12px;padding:7px}
+ .liveStudio .status{flex-wrap:wrap}
+}
+.liveStudio.liveAV main>.script{display:none}
+
+.liveStudio .context{max-height:min(90vh,415px)}
+.liveStudio .context button:hover{background:#394367}
+.liveStudio .pane .result{min-width:0;overflow-wrap:anywhere}
+.liveStudio .board .bar.top{max-width:calc(100% - 130px)}
+.liveStudio .board .bar.top:has(select){gap:2px}
+.liveStudio .board .bar.top button{padding:7px}
+.liveStudio .board .bar.top select{max-width:118px}
+.liveStudio .board .bar.top button:first-child{display:flex}
+@container(max-width:630px){.liveStudio .board .bar.top button{font-size:0;gap:0}.liveStudio .board .bar.top{max-width:calc(100% - 98px)}}
+.liveStudio.quiet main{height:100dvh}
+.liveStudio.quiet .rail,.liveStudio.quiet .liveHistory{display:none}
+.liveStudio .board .bar.top:has(select){max-width:calc(100% - 130px)}
+.liveStudio .board .bar.top:has(select)~.multi{top:110px}
+@media(max-width:1660px){
+ #root .liveStudio header:not(.compactBar)>strong[role=status]{font-size:0;flex:none}
+ #root .liveStudio header:not(.compactBar)>strong[role=status]:before{content:'';display:block;background:currentColor;border-radius:50%;width:9px;height:9px}
+ #root .liveStudio header:not(.compactBar)>.participants{max-width:88px;overflow:auto;scrollbar-width:none}
+}
+@media(max-width:1290px){
+ #root .liveStudio header:not(.compactBar)>:is(.primary,.shareButton){font-size:0;gap:0;padding:10px}
+}
+
+
+

@@ -1,0 +1,49 @@
+.startPage{height:100dvh;overflow:auto;background:#f5f2eb;color:#302d28;font-family:var(--interface)}
+.homeBar,.homeLogo,.homeBar button,.homeTools,.homeTools label,.homeActions button,.homeProject,.homeTools h2{display:flex;align-items:center}
+.homeBar{gap:8px;background:#fdfbf6;border-bottom:1px solid #e4dfd4;padding:14px clamp(18px,4vw,72px)}
+.homeLogo{font-weight:800;font-size:21px;letter-spacing:-.8px;gap:8px;margin-right:auto}
+.homeLogo img{mix-blend-mode:multiply}
+.homeBar button,.homeBar button.helpTrigger{color:#544f45;background:none;gap:7px;padding:9px 12px;font-size:14px;border-radius:8px}
+.homeBar button:hover{background:#ede8dc}
+.homeContent{width:min(900px,90%);margin:clamp(35px,8vh,92px) auto 70px}
+.homeContent h1{font:560 clamp(38px,4vw,52px)/1.1 var(--book);letter-spacing:-.045em;margin:0 0 28px}
+.homeActions{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.homeActions button{gap:16px;justify-content:flex-start;text-align:left;padding:25px;border:1px solid #ddd7ca;border-radius:14px;color:#373228;background:#fffcf6;box-shadow:0 2px 4px #47382106}
+.homeActions .homeNew{color:white;background:#175e4d;border-color:#175e4d}
+.homeActions button>svg:first-child{box-sizing:content-box;background:#ede7da;padding:12px;border-radius:12px}
+.homeActions .homeNew>svg:first-child{background:#ffffff20}
+.homeActions button>svg:last-child{margin-left:auto}
+.homeActions button:hover{background:#f0ebdf}
+.homeActions .homeNew:hover{background:#104d40}
+.homeActions strong{font-size:17px;letter-spacing:-.3px}
+.homeActions small,.homeMeta small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:4px}
+.homeTools{justify-content:space-between;margin:44px 0 14px;gap:10px}
+.homeTools h2{font:600 18px var(--interface);gap:9px;margin:0}
+.homeTools h2 span{font:600 12px var(--interface);background:#e9e4d9;border-radius:12px;padding:3px 8px;color:#6b6456}
+.homeTools label{gap:8px;background:#fdfbf6;border:1px solid #dfd9cc;border-radius:9px;padding:0 12px;color:#766e60;width:min(235px,48%)}
+.homeTools input{padding:10px 0;width:100%;min-width:0;color:#343029;background:transparent;border:none;outline:none;font:14px var(--interface)}
+.homeTools label:focus-within{outline:2px solid #175e4d}
+.projectList{border-radius:14px;background:#fffcf7;border:1px solid #e2dcce;overflow:hidden}
+.homeProject{padding:20px 23px;gap:18px;justify-content:flex-start;width:100%;border-radius:0;text-align:left;background:none;color:#35302a}
+.homeProject+.homeProject{border-top:1px solid #e8e3d9}
+.homeProject:hover{background:#f8f5ec}
+.homeCover{flex:none;display:grid;place-items:center;width:46px;height:56px;background:#f3efe6;border:1px solid #e4dfd3;border-radius:6px;color:#756d5e;position:relative;overflow:hidden}
+.homeCover span{position:absolute;display:flex;bottom:0;width:100%}
+.homeCover i{height:5px;flex:1}
+.homeSummary{min-width:0;flex:1}
+.homeSummary strong,.homeSummary>span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.homeSummary strong{font:600 20px/1.4 var(--book);letter-spacing:-.4px}
+.homeSummary>span,.homeMeta{font-size:13px;font-weight:400;color:#746e63;margin-top:4px}
+.homeMeta{text-align:right}
+.startPage button:focus-visible{outline:2px solid #bc8850;outline-offset:-3px}
+.startPage~.shade .pane{width:min(470px,94vw)}
+.startPage~.shade form:not(.liveForm){display:grid;gap:12px}
+html[data-theme=dark] .startPage{filter:invert(.91) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){html[data-theme=auto] .startPage{filter:invert(.91) hue-rotate(180deg)}}
+@media(max-width:740px){.homeActions{grid-template-columns:1fr;gap:10px}.homeActions button{padding:16px;gap:12px;white-space:normal}.homeMeta,.homeBar .helpTrigger span{display:none}.homeProject{padding:15px;gap:12px}.homeTools{margin-top:28px}.homeBar{gap:0;padding-inline:12px}.homeLogo{font-size:18px}.homeBar button{padding:8px}}
+.homeShell{height:100dvh}
+#root header button.brand{padding:0 14px 0 0;background:none;color:inherit}
+.startPage~.shade .paneBody form input,.startPage~.shade .paneBody form select{width:100%}
+.startPage .homeActions small,.startPage .homeMeta small{color:inherit;opacity:.86}
+.startPage .homeCover i{width:auto;border-radius:0}
+

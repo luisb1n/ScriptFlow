@@ -1,0 +1,94 @@
+@media screen and (min-width:980px){
+ #root header nav{position:static;transform:none;margin-right:auto}
+ #root header .project{position:absolute;left:50%;transform:translateX(-50%);max-width:min(32vw,calc(100% - 1010px));justify-content:center;font:600 16px var(--interface);letter-spacing:-.25px}
+ #root header .project b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #root header .menu{left:50%;transform:translateX(-50%)}
+ #root header:has(.hostIndicator) .project,#root .liveStudio header .project{max-width:calc(100% - 1100px)}
+ #root header .saved{font-size:0;margin-left:0}
+}
+@media screen and (min-width:980px) and (max-width:1320px){
+ #root header nav button{padding-inline:8px}
+ #root header .brand{font-size:0;gap:0}
+ #root header .project{max-width:calc(100% - 920px)}
+ #root header .hostIndicator,#root .liveStudio header .shareButton{font-size:0;gap:0}
+}
+@media screen{
+ .writing[data-paper=ivory]{
+  --page:#fbf7ec;--text:#302b25;--secondary:#786e5f;--rule:#dcd2bf;--dim:#867b6a;--brand-ink:#705338;
+  --ink:#332f28;--slate:#6b645a;--line:#ded8cc;--canvas:#ece8df
+ }
+ .writing[data-paper=ivory] .script{--desk:#eae5db}
+ .writing[data-paper=ivory] .script .paper .column{background:var(--page);box-shadow:0 1px 2px #52432614,0 5px 22px #5243260b,0 0 0 1px #d9d1c2;border-radius:3px}
+ .writing[data-paper=ivory] .script .paper .docTitle h1{font-weight:560;letter-spacing:-.035em}
+ .writing[data-paper=ivory] .script .paper .tiptap>section::before{color:#766347;border-left:2px solid #b29b75;font-weight:600;letter-spacing:1.2px}
+ .writing[data-paper=ivory] .script .paper .tiptap>section::after{color:#837968;font-weight:400}
+ .writing[data-paper=ivory] .paper h2[data-chapter-title]{font-weight:600;letter-spacing:-.025em}
+ .writing[data-paper=ivory] .script .paper .tiptap mark[data-story]{background:color-mix(in srgb,var(--ink) 12%,transparent);border-bottom-color:color-mix(in srgb,var(--ink) 62%,transparent)}
+ .writing[data-paper=ivory] .script :is(.ribbon,.status){background:#faf8f2;color:#605749;border-color:#dcd6c9}
+ .writing[data-paper=ivory] .script .ribbon :is(.format,.storytools){border-color:#ded6c7}
+ .writing[data-paper=ivory]:not(.dual) main{background:#eeeae1}
+ .writing[data-paper=ivory] main>:is(.rail,.outline),.writing[data-paper=ivory]:not(.dual)>header{background:#fcfaf5;color:#332f28}
+ .writing[data-paper=ivory] main .outline .item.current,.writing[data-paper=ivory] main .outline .item:hover{background:#efe8db}
+ .writing[data-paper=ivory] main .outline .item i{background:#b19c7a}
+ .writing[data-paper=ivory] main .outline .item small{color:#766b5c}
+ .writing[data-paper=ivory] main .outline .item b{color:#332f28}
+ .writing[data-paper=ivory]:not(.dual) header nav,.writing[data-paper=ivory] .outline .tabs{background:#eee9df}
+ .writing[data-paper=ivory]:not(.dual) header nav [aria-pressed=true],.writing[data-paper=ivory] .outline .tabs [aria-pressed=true]{background:#fffcf6;color:#5b472d;box-shadow:0 1px 3px #54442b1c}
+ .writing[data-paper=ivory]:not(.dual) header>.shareButton{background:#534c42}
+ .writing[data-paper=ivory]:not(.dual) header>.shareButton:hover{background:#39342e}
+}
+.sfFrame i.resizeSection{width:var(--handle);height:var(--handle);transform:translate(-50%,-50%);bottom:auto;right:auto;background:transparent;border:0;display:grid;place-items:center}
+.sfFrame i.resizeSection:after{content:'';width:56%;height:56%;box-sizing:border-box;border:1px solid currentColor;background:white;border-radius:24%;box-shadow:0 0 0 1px #ffffff85}
+.sfFrame i.resizeSection:hover:after,.sfFrame i.resizeSection:active:after{background:currentColor;box-shadow:0 0 0 2px white}
+.sfFrame i.resizeSection[data-side=e],.sfFrame i.resizeSection[data-side=w]{height:calc(100% - var(--handle))}
+.sfFrame i.resizeSection[data-side=s],.sfFrame i.resizeSection[data-side=n]{width:calc(100% - var(--handle))}
+.sfFrame i.resizeSection[data-side=e]:after,.sfFrame i.resizeSection[data-side=w]:after{height:var(--handle);width:35%}
+.sfFrame i.resizeSection[data-side=n]:after,.sfFrame i.resizeSection[data-side=s]:after{width:var(--handle);height:35%}
+.sfFrame button:first-child{cursor:grab}
+.sfFrame button:first-child:active{cursor:grabbing}
+.sfFrame button{user-select:none}
+.sfFrame:has(.resizeSection:active){border-style:dashed}
+#root .writing[data-paper=ivory]:not(.dual) header nav button[aria-pressed=true],#root .writing[data-paper=ivory] .outline .tabs button[aria-pressed=true]{background:#fffcf6;color:#5b472d;box-shadow:0 1px 3px #54442b1c}
+#root .writing[data-paper=ivory]:not(.dual) header>.shareButton{background:#534c42}
+#root .writing[data-paper=ivory]:not(.dual) header>.shareButton:hover{background:#39342e}
+#root .writing[data-paper=ivory] .rail button[title=Colaborar]{background:#efe8db;color:#5b472d!important}
+.sfFrame i.resizeSection[data-side^=n]{margin-top:calc(var(--handle) * .32)}
+.sfFrame button:first-child,.sfFrame button.sectionFold{min-height:calc(var(--handle)*1.5)}
+.board .react-flow__node-act.draggable{pointer-events:auto!important;cursor:grab}
+@media screen and (min-width:980px) and (max-width:1149px){
+ #root header .project{max-width:calc(100% - 760px)}
+ #root header .shareButton,#root header>.primary{font-size:0;gap:0;padding:10px}
+ #root header nav button{padding-inline:6px}
+}
+/* El guion vacío comparte los controles del editor incluso en vista dividida. */
+.writing:not([data-paper=night]) .canvas:not(.board){
+ --panel:#fff;--fg:var(--ink);--edge:var(--line);--hover:#eef3ff
+}
+.writing[data-paper=ivory] .canvas:not(.board){
+ --panel:#fcfaf5;--fg:#51483a;--edge:#ded6c7;--hover:#eee9df
+}
+.writing:not([data-paper=night]) .canvas:not(.board) .bar.top{
+ background:var(--panel);border:0;box-shadow:var(--float);border-radius:10px;gap:3px;padding:5px
+}
+.writing:not([data-paper=night]) .canvas:not(.board) .bar em{border-color:var(--edge)}
+.writing:not([data-paper=night]) .canvas:not(.board) :is(.empty,button:not(.primary)){color:var(--fg)}
+.writing:not([data-paper=night]) .canvas:not(.board) button:not(.primary):enabled:hover{background:var(--hover)}
+/* Etiquetas legibles al alejar el mapa. */
+.board .sfFrame button:is(:first-child,.sectionFold){
+ height:calc(28 * var(--unit));min-height:0;gap:calc(6 * var(--unit));padding:0 calc(10 * var(--unit));
+ border-radius:calc(9 * var(--unit)) calc(9 * var(--unit)) 0 0;
+ background:color-mix(in srgb,var(--role-8) 76%,#112047);text-shadow:none;
+ font:600 calc(13 * var(--unit))/1.2 var(--interface)
+}
+.board .sfFrame button:first-child{max-width:calc(100% - 36 * var(--unit))}
+.board .sfFrame button:first-child b{overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;font-weight:600}
+.board .sfFrame button:first-child svg{width:calc(15 * var(--unit));height:auto;opacity:.8;flex:none}
+.board .sfFrame button:first-child small{background:#0002;padding:calc(3 * var(--unit)) calc(6 * var(--unit));border-radius:calc(6 * var(--unit));font:500 calc(11 * var(--unit))/1.1 var(--interface);font-variant-numeric:tabular-nums}
+.board .sfFrame button.sectionFold{width:calc(31 * var(--unit));padding:0;font-size:calc(16 * var(--unit))}
+.board .sfFrame[data-narrow] button small,.board .sfFrame[data-tiny] button svg{display:none}
+.board .sfFrame[data-tiny] button:first-child{padding-inline:calc(5 * var(--unit));min-width:calc(44 * var(--unit))}
+.board .sfFrame button:hover{filter:brightness(1.1)}
+
+
+
+

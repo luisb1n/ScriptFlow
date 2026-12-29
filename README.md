@@ -1,64 +1,77 @@
-# ScriptFlow
+# ScriptFlow 7.9
 
-**Planifica, escribe y revisa guiones de YouTube en un mapa y un documento sincronizados.** Puedes mover una idea por el lienzo sin cambiar el orden del video, probar tres aperturas y enlazar una pregunta del inicio con la frase que la resuelve al final.
+**Escribe guiones de YouTube con video y audio en la misma hoja.** Organiza los capítulos en un mapa, compara alternativas y trabaja en vivo con otra persona.
 
-[Descargar para Windows x64](https://github.com/luisb1n/ScriptFlow/releases/latest/download/ScriptFlow-Windows.zip) · [Descargar el HTML sin conexión](https://github.com/luisb1n/ScriptFlow/releases/latest/download/ScriptFlow.html) · [Guía de uso](docs/GUIA.md) · [Todas las versiones](https://github.com/luisb1n/ScriptFlow/releases)
+[Instalar o actualizar en Windows x64](https://github.com/luisb1n/ScriptFlow/releases/download/v7.9.0/ScriptFlow-7.9-Actualizar-x64.exe) · [Versión portátil](https://github.com/luisb1n/ScriptFlow/releases/download/v7.9.0/ScriptFlow-Pizarra-7.9.exe) · [HTML sin conexión](https://github.com/luisb1n/ScriptFlow/releases/download/v7.9.0/ScriptFlow-Pizarra-7.9.html)
 
-![ScriptFlow en vista dividida con un mapa de tres actos a la izquierda y el guion a la derecha](docs/imagenes/Dividir.png)
+[Guía](docs/GUIA.md) · [Novedades desde 4.0](docs/NOVEDADES-7.9.md) · [Salas e invitaciones](docs/EN-VIVO.md) · [Versiones](https://github.com/luisb1n/ScriptFlow/releases)
+
+![Guion audiovisual con dos visuales y una indicación sonora junto a la narración](docs/imagenes/Guion79.png)
+
+## Guion audiovisual
+
+En **Guion** y **Dividir**, cada capítulo tiene dos columnas. Pulsa **Añadir visual** para describir un plano, una captura o una animación. Si seleccionas una frase antes, la indicación quedará asociada a ese momento. Los vínculos a notas, fuentes y enlaces son opcionales. Arrastra el número de cada visual para ajustar su orden. Las pausas, la música y los efectos aparecen junto a la narración con el número del visual correspondiente.
+
+Para escribir en equipo, pulsa **Compartir → Crear enlace y copiar** en Windows. Envía la invitación en privado. Las personas con el enlace pueden editar y descargar el guion. El banco, la biblioteca y las alternativas se mantienen privados. Pulsa **F1** para consultar la guía.
 
 ## Empieza en cinco minutos
 
-1. **Windows.** Descarga y extrae el ZIP. Abre `ScriptFlow.exe`. La aplicación usa WebView2 y .NET Framework en Windows de 64 bits. Esta primera compilación pública no tiene firma digital.
-2. **Navegador.** También puedes descargar `ScriptFlow.html` y abrirlo localmente en Edge o Chrome. Las fuentes y el editor están incluidos. No hace falta crear una cuenta ni levantar un servidor.
-3. **Prueba el ejemplo.** Pulsa **Importar proyecto** y elige `Ejemplo.scriptflow` del ZIP. También puedes [descargar el ejemplo por separado](https://github.com/luisb1n/ScriptFlow/releases/latest/download/Ejemplo.scriptflow).
-4. En **Dividir**, contrae el acto *El experimento* y pulsa el nodo *¿Cuánto aguantas?*. Abre **Alternativas** para comparar dos comienzos del mismo video.
+1. **Windows.** Cierra la aplicación y ejecuta el instalador de la versión 7.9. La aplicación usa WebView2 y .NET Framework en Windows de 64 bits. Esta compilación no tiene firma digital.
+2. **Navegador.** También puedes descargar `ScriptFlow-Pizarra-7.9.html` y abrirlo localmente en Edge o Chrome. Las fuentes y el editor están incluidos. No hace falta crear una cuenta ni levantar un servidor.
+3. **Prueba el ejemplo.** Pulsa **Importar proyecto** y elige `Ejemplo.scriptflow`. También puedes [descargar el ejemplo por separado](https://github.com/luisb1n/ScriptFlow/releases/latest/download/Ejemplo.scriptflow).
+4. En **Dividir**, contrae la sección *El experimento* y pulsa el nodo *¿Cuánto aguantas?*. Abre **Alternativas** para comparar dos comienzos del mismo video.
 5. El ejemplo promete contar cuántas horas se recuperaron en una semana. Escribe la respuesta en el último capítulo, selecciónala y pulsa **Payoff**. Revisa el cambio en **Conexiones → Pendientes**.
 
 > El navegador y el ejecutable guardan espacios de trabajo independientes. Para pasar de uno al otro, usa **Archivos y exportación → Exportar todos los proyectos activos** e importa el JSON donde quieras continuar.
+
+## Jerarquía visual en el mapa
+
+Las ideas y notas ocupan menos espacio. El gancho, los giros y el cierre se destacan con una estrella. En Personalizar espacio puedes elegir entre cuatro esquemas de color.
 
 ## Tres formas de trabajar
 
 | Vista | Para qué sirve |
 | --- | --- |
-| **Mapa** | Desarrollar ideas, agrupar temas en actos y visualizar referencias entre capítulos. |
-| **Guion** | Escribir el documento completo, dar formato y revisar el tiempo estimado de cada sección. |
+| **Mapa** | Desarrollar ideas, agrupar temas en secciones y visualizar referencias entre capítulos. |
+| **Guion** | Escribir el documento completo, dar formato y revisar el número de palabras de cada sección. |
 | **Dividir** | Tener el lienzo y el documento a la vista. Pulsa un nodo para localizar su capítulo mientras escribes. |
 
 ## Mapa narrativo
 
-![Mapa de un video con actos agrupados, una nota fuera del guion y un enlace entre el inicio y el cierre](docs/imagenes/Mapa.png)
+![Mapa de capítulos con una idea en una nota adhesiva y un enlace entre el inicio y el cierre](docs/imagenes/Jerarquia.png)
 
-- Crea, mueve, duplica y elimina nodos. Cada tarjeta muestra su tipo, título, extracto, número de palabras y, si participa en la narración, duración estimada.
-- Clasifica cada nodo como **Gancho, Contexto, Desarrollo, Giro, Cierre o Idea**. Personaliza su color y bloquea su posición si quieres mantenerlo fijo.
+- Crea, mueve, duplica y elimina nodos. Cada tarjeta muestra su tipo, título, extracto y número de palabras.
+- Clasifica cada nodo como **Gancho, Contexto, Desarrollo, Giro, Cierre o Idea**. Elige un esquema de color y bloquea su posición si quieres mantenerlo fijo.
 - Conecta las tarjetas arrastrando entre sus puntos. Puedes etiquetar cada enlace, marcarlo como referencia, eliminarlo u ocultar las conexiones temporalmente.
-- Agrupa capítulos en **actos** con nombre. Puedes moverlos, contraerlos y ver la duración conjunta de sus capítulos activos. Agrupar redistribuye el mapa. El orden de lectura se modifica por separado en la barra lateral.
-- Selecciona varios nodos, copia y pega conjuntos, usa el menú contextual y organiza el lienzo en horizontal o vertical.
+- Reúne capítulos en **secciones**. Puedes moverlas, contraerlas y ver sus recuentos de capítulos y palabras. Elige si deben aparecer en el índice.
+- Arrastra con el botón izquierdo desde el fondo del mapa para seleccionar las tarjetas que toque el rectángulo. Puedes moverlas juntas o hacer clic derecho para agruparlas, duplicarlas o eliminarlas.
+- Usa el selector **Cuadrícula** para elegir puntos, cruces, líneas o fondo liso. Los cambios de fondo y separación son locales.
+- Consulta la guía visual con **F1** o el botón **?** de la barra izquierda. El verde indica añadir o guardar, el rojo eliminar, el ámbar restaurar o reemplazar y el azul navegar o compartir.
 - Busca por texto o grupo, filtra por estado, activa el minimapa y encuadra el proyecto. Al alejar el zoom las tarjetas simplifican su contenido.
 
 ## Ideas y versiones alternativas
 
 El **banco de ideas** mantiene a la vista el material que todavía no entra en el video. Arrastra una fila al lienzo para colocarla. También puedes copiar texto seleccionado al banco y añadir notas adhesivas.
 
-| Estado | En el documento | En la duración |
+| Estado | En el documento | En el recuento del guion |
 | --- | :---: | :---: |
 | Borrador, Confirmado | Sí | Sí |
 | Idea, Investigación, Producción, Nota, Archivado | No | No |
 
 El tipo describe la función narrativa y el estado determina si el nodo se incluye en el guion. Puedes cambiar ambos desde el editor del mapa.
 
-En **Alternativas**, prueba otra redacción de una frase seleccionada dentro de un párrafo o crea una versión del capítulo completo. Puedes partir de una copia o empezar en blanco. Compara el texto y la duración de las opciones y activa una. Cada alternativa guarda el título, el contenido y las marcas del capítulo. Solo la activa entra en el cálculo del video.
+En **Alternativas**, prueba otra redacción de una frase seleccionada dentro de un párrafo o crea una versión del capítulo completo. Puedes partir de una copia o empezar en blanco. Compara el texto y el número de palabras de las opciones y activa una. Cada alternativa guarda el título, el contenido y las marcas del capítulo. Solo la activa se incluye en el guion.
 
-## Escritura, lectura y duración
+## Escritura y lectura
 
-![Editor del guion sobre una página marfil, con el índice de capítulos y los planteamientos resaltados](docs/imagenes/Guion.png)
+![Editor del guion sobre una página marfil, con el índice de capítulos y los planteamientos resaltados](docs/imagenes/Paginas.png)
 
 - Empieza con una página en blanco o con una plantilla de ensayo para YouTube, documental o tutorial.
-- Edita títulos y narración en un documento continuo. Usa negrita, cursiva, subrayado, listas, citas, deshacer y rehacer.
+- Edita títulos y narración en hojas numeradas. Desde **Aa** puedes elegir la vista continua. Usa negrita, cursiva, subrayado, listas, citas, deshacer y rehacer.
 - Reordena capítulos con arrastre o flechas. Para separar un desarrollo largo, coloca el cursor dentro del texto y elige **Dividir en el cursor**. También puedes fusionar un capítulo con el siguiente.
 - Busca en los títulos y el texto del guion y el banco. El reemplazo actúa dentro de tramos con el mismo formato y guarda una versión previa.
 - En **Aa**, elige Courier Prime, Source Serif 4 o DM Sans, regula el tamaño y el interlineado y prueba los fondos Marfil, Blanco y Noche. **Concentración** oculta los paneles y los resaltados de revisión.
-- Consulta las palabras y el tiempo del texto seleccionado, la duración por nodo y acto, el inicio estimado de cada capítulo y el total del guion. Define una duración objetivo para ver el progreso.
-- Ajusta la velocidad de locución entre 60 y 300 palabras por minuto. El valor inicial es 150. El cálculo excluye los títulos y el banco, y no suma silencios ni pausas de montaje.
+- Consulta el recuento de palabras por selección, capítulo o guion. Puedes anotar una duración objetivo manual que incluya los silencios y las pausas de montaje.
 - Copia solo la narración, descarga un TXT o usa la vista de impresión para guardar en PDF.
 
 ## Setup, payoff y referencias
@@ -116,7 +129,11 @@ Pulsa el **botón circular con un teclado** en la barra superior para ver la lis
 | Ctrl + D | Duplicar el nodo seleccionado |
 | Ctrl + Z / Ctrl + Y | Deshacer / rehacer |
 | Ctrl + B / Ctrl + I / Ctrl + U | Negrita / cursiva / subrayado |
-| Mayús + clic o arrastre | Selección múltiple o por área en el mapa |
+| Mayús + clic | Añadir o quitar una tarjeta de la selección |
+| Arrastrar sobre el fondo | Selección por área en el mapa |
+| Espacio + arrastrar o botón central | Desplazar el lienzo |
+| Ctrl +, Ctrl −, Ctrl + 0 | Acercar, alejar o restablecer el panel activo de Dividir |
+| F1 | Abrir la guía visual |
 | Ctrl + C / Ctrl + V | Copiar / pegar nodos en el mapa |
 | Supr | Eliminar el nodo o enlace seleccionado |
 | Ctrl + / | Mostrar los atajos |

@@ -7,6 +7,7 @@ webview/
 *.log
 *.tmp
 *.anterior
+*.sqlite*
 .env
 .env.*
 *.sfshare

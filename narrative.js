@@ -1,6 +1,6 @@
 import {Mark} from '@tiptap/core'
 import {Plugin,TextSelection} from '@tiptap/pm/state'
-import {MarkerType} from '@xyflow/react'
+import {sizeOf} from './importance'
 
 export const validStory=(id,role)=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)
  && ['setup','payoff','from','to'].includes(role)
@@ -92,19 +92,19 @@ export function storyEdges(items,nodes){
    const within=(p,a,b,size)=>p>=Math.min(a,b)-size&&p<=Math.max(a,b)+size
    if(vertical){
     const dy=(n.y-s.y)*(side==='b'?1:-1)
-    return within(n.x,s.x,d.x,255)&&dy>0&&dy<265
+     return within(n.x,s.x,d.x,sizeOf(n).width/2+115)&&dy>0&&dy<(sizeOf(s).height+sizeOf(n).height)/2+99
    }
    const dx=(n.x-s.x)*(side==='r'?1:-1)
-   return within(n.y,s.y,d.y,150)&&dx>0&&dx<389
+    return within(n.y,s.y,d.y,sizeOf(n).height/2+67)&&dx>0&&dx<(sizeOf(s).width+sizeOf(n).width)/2+111
   })
   const problem=group.some(t=>t.status)
-  const color=problem?'#ffb668':first.ref?'#b99bff':'#53e0bd'
+  const color=problem?'#bf590b':first.ref?'var(--role-7)':'#09836d'
   const label=group.length>1?group.length+' conexiones':problem?'Revisar '+first.num:(first.ref?'Ref. ':'S → P ')+first.num
   return {id:'story-'+first.id,source:s.id,target:d.id,sourceHandle:s===d?'r':side,targetHandle:s===d?'b':side,
-   data:{story:first.id},type:'smoothstep',pathOptions:{offset:inLane?(vertical?30:44):60,borderRadius:18},interactionWidth:22,
+   data:{story:first.id,bend:{offset:inLane?(vertical?30:44):60}},type:'arrow',interactionWidth:22,
    style:{stroke:color,strokeWidth:2.4,strokeDasharray:problem?'6 4':undefined},
-   label,labelStyle:{fill:color,fontSize:11,fontWeight:700},labelBgStyle:{fill:'#181c28',stroke:color,strokeWidth:1},
-   labelBgPadding:[7,5],labelBgBorderRadius:5,markerEnd:{type:MarkerType.ArrowClosed,color}}
+   label,labelStyle:{fill:color,fontSize:11,fontWeight:700},labelBgStyle:{fill:'#ffffff',stroke:color,strokeWidth:1},
+   labelBgPadding:[7,5],labelBgBorderRadius:5}
  })
 }
 

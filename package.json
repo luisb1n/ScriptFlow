@@ -1,10 +1,15 @@
 {
   "name": "scriptflow",
-  "version": "4.0.0",
-  "description": "Editor de guiones para YouTube con mapa narrativo y revisión por archivos",
+  "version": "7.9.0",
+  "description": "Editor de guiones para YouTube con mapa narrativo y salas de colaboración en vivo",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "live": "node live-server.mjs",
+    "live:internet": "node live-server.mjs --tunnel",
+    "test:live": "node test/live.cjs",
+    "test:importance": "node test/importance.cjs",
+    "test:host": "node desktop/bundle.mjs && node test/host.cjs"
   },
   "keywords": [],
   "type": "module",
@@ -12,10 +17,15 @@
     "@fontsource-variable/dm-sans": "^6.0.0",
     "@fontsource-variable/source-serif-4": "^6.0.0",
     "@fontsource/courier-prime": "^6.0.0",
+    "@hocuspocus/provider": "^4.11.0",
+    "@hocuspocus/server": "^4.11.0",
     "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-collaboration": "^3.35.3",
+    "@tiptap/extension-collaboration-caret": "^3.35.3",
     "@tiptap/pm": "^3.35.3",
     "@tiptap/react": "^3.35.3",
     "@tiptap/starter-kit": "^3.35.3",
+    "@tiptap/y-tiptap": "^3.3.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@xyflow/react": "^12.12.1",
@@ -24,11 +34,15 @@
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
-    "vite-plugin-singlefile": "^2.3.4"
+    "vite-plugin-singlefile": "^2.3.4",
+    "yjs": "^13.6.33"
   },
   "private": true,
   "repository": {
     "type": "git",
     "url": "https://github.com/luisb1n/ScriptFlow.git"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }
